@@ -1,0 +1,1078 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #F5F5F5;
+    display: fixed;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===== HEADER ===== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background: white;
+    border-bottom: 2px solid black;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 80px;
+}
+.logo img{
+   width: 420px;
+   margin-top: 5px;
+   display: block;
+   justify-content: left;
+}
+
+nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: #1E3A8A;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    font-size: 24px;
+}
+nav a:hover {
+    color: #162b64;
+    transform: scale(1.05);
+}
+
+/* ===== PAGES ===== */
+.page {
+    display: none;
+    height: 100vh;
+    padding: 40px;
+}
+
+.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== PAGE 1 ===== */
+.banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+}
+p {
+    color: #b99d53;
+    font-size: 18px;
+    font-style: italic bold;
+}
+
+.btn {
+    background: #1E3A8A;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 18px;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background-color: #3B82F6;
+}
+
+h1, h2 {
+    color: #1E3A8A;
+}
+/* ===== PAGE 2 ===== */
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 900px;
+    margin: auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    width: 200px;
+    padding: 10px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    background: #f5f5f5;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* ===== PAGE 3 ===== */
+.customizer {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Add these styles to your existing CSS */
+
+.design-area {
+    position: relative;
+    display: inline-block;
+    min-width: 400px;
+    min-height: 400px;
+    border: 2px dashed #ccc;
+    background: #f9f9f9;
+    overflow: hidden;
+}
+
+#cloth {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+#designImg {
+    position: absolute;
+    cursor: move;
+    user-select: none;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: box-shadow 0.2s;
+}
+
+#designImg:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.resize-handle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: white;
+    border: 2px solid #4a90e2;
+    border-radius: 50%;
+    cursor: se-resize;
+    z-index: 100;
+}
+
+.resize-handle:hover {
+    background: #c4450c;
+    transform: scale(1.2);
+}
+
+.customizer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.customizer > div:first-child {
+    margin-bottom: 10px;
+}
+
+.btn {
+    cursor: pointer;
+    display: inline-block;
+}
+
+#fileInput2, #fileInput {
+    display: none;
+}
+
+label[for="fileInput2"], label[for="fileInput"] {
+    cursor: pointer;
+}
+
+/* Page 3 Controls */
+.customizer-controls {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    text-align: center;
+}
+
+.control-group h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Button Group */
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.side-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    background: #e0e0e0;
+    color: #333;
+}
+
+
+.color-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.color-btn {
+    width: 35px;
+    height: 35px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+    padding: 0;
+}
+
+.color-btn.active {
+    border: 3px solid #4a90e2;
+    transform: scale(1.1);
+}
+
+.color-btn:hover {
+    transform: scale(1.15);
+}
+
+
+/* Design Area */
+.design-area {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    border: 2px solid #ccc;
+    overflow: hidden;
+    background: #f5f5f5;
+    margin: 0 auto;
+}
+
+#cloth {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+#designImg {
+    position: absolute;
+    display: none;
+    cursor: move;
+    max-width: 200px;
+    max-height: 200px;
+    z-index: 10;
+    border: 2px solid #4a90e2;
+    border-radius: 4px;
+}
+
+/* Active states for design image */
+#designImg.dragging {
+    cursor: grabbing;
+}
+.garment-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+#designImg {
+    position: absolute;
+    cursor: move;
+    z-index: 10;
+}
+.garment-img-front, .garment-img-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 1;
+}
+.container2 {
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.cards2 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+}
+
+.card2 img {
+    width: 50%; 
+    border-radius: 10px;
+}
+
+.card2:hover {
+    transform: scale(1.05);
+}
+
+.video {
+    width: 600px;
+    position: absolute;
+    right: 200px;
+    top: 200px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Size Chart Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+}
+
+.close-modal:hover {
+    color: #333;
+}
+
+.size-chart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.size-chart-table th,
+.size-chart-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+.size-chart-table th {
+    background: #f5f5f5;
+    font-weight: bold;
+}
+
+.size-chart-table tr:hover {
+    background: #f9f9f9;
+}
+
+.chart-title {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.chart-note {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 15px;
+    text-align: center;
+}
+/* Your Selected Items Box - Single Box */
+.order-summary-box {
+    background: linear-gradient(135deg, #2c5e2e, #1d421e);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.order-summary-box h3 {
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e0c372;
+    display: inline-block;
+    padding-bottom: 5px;
+    color: #e0c372;
+}
+
+.order-details {
+    margin-top: 15px;
+}
+
+.order-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.order-label {
+    font-weight: 600;
+    color: #e0c372;
+}
+
+.order-value {
+    font-weight: 500;
+    color: white;
+}
+
+/* Quantity controls inside the box */
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.qty-btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: #e0c372;
+    color: #2c5e2e;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.qty-btn:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+#quantityDisplay {
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-width: 30px;
+    text-align: center;
+    color: white;
+}
+
+.total-row {
+    margin-top: 10px;
+    padding-top: 15px;
+    border-bottom: none;
+    border-top: 2px solid #e0c372;
+    font-size: 1.1rem;
+}
+
+.total-row .order-label {
+    font-size: 1.2rem;
+}
+
+.total-row .order-value {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #e0c372;
+}
+
+/* Order Button */
+.order-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: #e0c372;
+    color: #2c5e2e;
+    font-size: 1.1rem;
+    padding: 12px;
+    border: none;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.order-btn:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Language Switcher */
+.language-switcher {
+    display: flex;
+    gap: 10px;
+    margin-left: 20px;
+}
+
+.lang-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: #f0f0f0;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.lang-btn:hover {
+    background: #ddd;
+    transform: scale(1.05);
+}
+
+.lang-btn.active {
+    background: #1E3A8A;
+    color: white;
+}
+
+/* Arabic text direction */
+body.arabic {
+    direction: rtl;
+    text-align: right;
+}
+
+body.arabic .order-row {
+    flex-direction: row-reverse;
+}
+
+body.arabic .quantity-controls {
+    flex-direction: row-reverse;
+}
+
+/* ======================================== */
+/* ===== RESPONSIVE DESIGN - MEDIA QUERIES ===== */
+/* ======================================== */
+
+/* TABLET (768px and below) */
+@media (max-width: 768px) {
+    
+    /* Header */
+    header {
+        flex-direction: column;
+        padding: 10px 20px;
+    }
+    
+    .language-switcher {
+        order: 1;
+        margin: 10px 0;
+        justify-content: center;
+    }
+    
+    nav {
+        flex-direction: column;
+        height: auto;
+        gap: 15px;
+    }
+    
+    .logo img {
+        width: 250px;
+        margin: 10px auto;
+    }
+    
+    nav ul {
+        gap: 15px;
+        padding: 0;
+        margin: 10px 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    nav a {
+        font-size: 18px;
+    }
+    
+    /* Page padding */
+    .page {
+        padding: 20px;
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    /* Page 1 - Banner */
+    .banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        padding: 20px 0;
+    }
+    
+    .banner h1 {
+        font-size: 28px;
+    }
+    
+    .banner p {
+        font-size: 16px;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 5px;
+    }
+    
+    .video {
+        width: 90%;
+        position: relative;
+        right: auto;
+        top: auto;
+        margin: 0 auto;
+    }
+    
+    /* Arabic video position on mobile */
+    body.arabic .video {
+        order: 1;
+    }
+    
+    body.arabic .banner > div:first-child {
+        order: 2;
+    }
+    
+    /* Page 2 - Garment Selection */
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .container h2 {
+        font-size: 24px;
+        text-align: center;
+    }
+    
+    .cards {
+        gap: 15px;
+    }
+    
+    .card {
+        width: calc(50% - 15px);
+        min-width: 140px;
+    }
+    
+    .card p {
+        font-size: 14px;
+    }
+    
+    /* Page 3 - Customizer Controls */
+    .customizer-controls {
+        gap: 20px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .control-group {
+        width: 100%;
+    }
+    
+    .control-group h3 {
+        font-size: 14px;
+    }
+    
+    .colors-bag {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .color-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    /* Size buttons */
+    .size-buttons {
+        justify-content: center;
+    }
+    
+    .size-btn {
+        padding: 8px 12px;
+        min-width: 45px;
+        font-size: 14px;
+    }
+    
+    /* Order Summary Box */
+    .order-summary-box {
+        margin: 15px;
+        padding: 15px;
+    }
+    
+    .order-summary-box h3 {
+        font-size: 18px;
+    }
+    
+    .order-label, .order-value {
+        font-size: 14px;
+    }
+    
+    .qty-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+    
+    #quantityDisplay {
+        font-size: 1rem;
+    }
+    
+    .order-btn {
+        padding: 12px;
+        font-size: 1rem;
+    }
+    
+    /* Design Area */
+    .design-area {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        min-width: auto;
+        min-height: auto;
+        margin: 15px 0;
+    }
+    
+    /* Size Chart Modal */
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .size-chart-table th,
+    .size-chart-table td {
+        padding: 8px;
+        font-size: 12px;
+    }
+    
+    .chart-title {
+        font-size: 1.2rem;
+    }
+    
+    /* Explore Page */
+    .container2 {
+        padding: 20px;
+    }
+    
+    .container2 h2 {
+        font-size: 24px;
+        text-align: center;
+    }
+    
+    .cards2 {
+        gap: 20px;
+    }
+    
+    .card2 img {
+        width: 80%;
+    }
+}
+
+/* MOBILE (480px and below) */
+@media (max-width: 480px) {
+    
+    /* Header */
+    .logo img {
+        width: 200px;
+    }
+    
+    nav a {
+        font-size: 14px;
+    }
+    
+    .lang-btn {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+    
+    /* Page 1 */
+    .banner h1 {
+        font-size: 24px;
+    }
+    
+    .banner p {
+        font-size: 14px;
+    }
+    
+    .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+    
+    /* Page 2 - Garment Cards */
+    .card {
+        width: calc(50% - 10px);
+        min-width: 120px;
+    }
+    
+    .card p {
+        font-size: 12px;
+    }
+    
+    /* Color buttons */
+    .color-btn {
+        width: 35px;
+        height: 35px;
+    }
+    
+    /* Size buttons */
+    .size-btn {
+        padding: 6px 10px;
+        min-width: 40px;
+        font-size: 12px;
+    }
+    
+    /* Order Summary */
+    .order-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    body.arabic .order-row {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+    
+    .quantity-controls {
+        margin-top: 5px;
+    }
+    
+    .total-row {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    /* Buttons */
+    .button-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .button-group .btn {
+        width: 100%;
+    }
+    
+    /* Explore page cards */
+    .card2 img {
+        width: 100%;
+    }
+    
+    .cards2 {
+        gap: 15px;
+    }
+}
+
+/* SMALL MOBILE (380px and below) */
+@media (max-width: 380px) {
+    
+    .page {
+        padding: 15px;
+    }
+    
+    .banner h1 {
+        font-size: 20px;
+    }
+    
+    .card {
+        width: 100%;
+    }
+    
+    .color-btn {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .size-btn {
+        padding: 5px 8px;
+        min-width: 35px;
+        font-size: 11px;
+    }
+    
+    .order-label, .order-value {
+        font-size: 12px;
+    }
+    
+    .qty-btn {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* LANDSCAPE MODE for mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .page {
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .banner {
+        flex-direction: row;
+        gap: 20px;
+    }
+    
+    .video {
+        width: 40%;
+    }
+    
+    .design-area {
+        max-width: 400px;
+    }
+}
+
+/* Fix for Arabic language on mobile */
+@media (max-width: 768px) {
+    body.arabic .order-row {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+    
+    body.arabic .total-row {
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+    }
+    
+    body.arabic .button-group {
+        align-items: stretch;
+    }
+    
+    body.arabic .quantity-controls {
+        justify-content: flex-end;
+    }
+}
+
+/* Touch-friendly improvements for mobile */
+@media (max-width: 768px) {
+    button, 
+    .btn,
+    .color-btn,
+    .size-btn,
+    .qty-btn,
+    .card,
+    .lang-btn {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    button:active,
+    .btn:active,
+    .card:active {
+        transform: scale(0.98);
+        transition: transform 0.05s;
+    }
+    
+    /* Better touch targets */
+    .qty-btn {
+        min-width: 40px;
+        min-height: 40px;
+    }
+    
+    .color-btn {
+        min-width: 40px;
+        min-height: 40px;
+    }
+    
+    .size-btn {
+        min-height: 40px;
+    }
+}
+
+/* Fix for design area on mobile */
+@media (max-width: 768px) {
+    .design-area {
+        touch-action: none;
+    }
+    
+    #designImg {
+        max-width: 150px;
+        max-height: 150px;
+    }
+}
+
+.card2 {
+    width: 200px;
+    padding: 10px;
+    border-radius: 15px;
+    text-align: center;
+    background: #f5f5f5;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.card2:hover {
+    transform: scale(1.05);
+}
+
+.card2 img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Responsive for explore cards */
+@media (max-width: 768px) {
+    .card2 {
+        width: calc(50% - 20px);
+        min-width: 140px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card2 {
+        width: 100%;
+    }
+}

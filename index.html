@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my project</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+     <header>
+        <div class="language-switcher">
+    <button class="lang-btn active" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="fr">Français</button>
+    <button class="lang-btn" data-lang="ar">العربية</button>
+</div>
+        <nav>
+            <div class="logo"><img src="logo.png"></div>
+            <ul>
+                <li><a href="index.html" data-lang-key="home">Home</a></li>
+                <li><a href="about.html" data-lang-key="about">About</a></li>
+                <li><a href="contact.html" data-lang-key="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+<div class="page active" id="page1">
+    <div class="banner">
+        <div>
+            <h1>Design your own clothes</h1>
+            <p>Create your unique style easily</p>
+            <button class="btn" id="startBtn">Start Designing</button>
+            <button class="btn" id="explore">explore designs</button>
+        </div>
+        <video autoplay muted loop class="video" src="logo animation.mp4"></video>
+    </div>
+</div>
+
+<div class="page" id="page2">
+    <div class="container">
+        <h2>Choose your garment</h2>
+        <div class="cards">
+            <div class="card"><img src="bag-front-colors/bag.jpeg"><p>bag</p></div>
+            <div class="card"><img src="hoodie-front-colors/hoodie.jpeg"><p>Hoodie</p></div>
+            <div class="card"><img src="tshirt-front-colors/t-shirt.png"><p>t-Shirt</p></div>
+            <div class="card"><img src="pants-front-colors/pants.jpeg"><p>Pants</p></div>
+            <div class="card"><img src="sweater-front-colors/sweater.jpeg"><p>Sweater</p></div>
+            <div class="card"><img src="cap-front-colors/cap.jpeg"><p>Cap</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE 3 ===== -->
+<div class="page" id="page3">
+    <h2>Customize your design</h2>
+    <div class="customizer-controls">
+
+        <!-- Front/Back Buttons -->
+        <div class="control-group">
+            <h3>Side</h3>
+            <div class="button-group">
+                <button class="btn active" data-side="front" id="front">Front</button>
+                <button class="btn" data-side="back" id="back">Back</button>
+            </div>
+        </div>
+
+        <!-- Color Buttons -->
+        <div class="control-group">
+            <h3>Color</h3>
+            <div class="colors-bag">
+                <button class="color-btn" data-color="white" style="background: white;" id="white"></button>
+                <button class="color-btn" data-color="black" style="background: black;" id="black"></button>
+                <button class="color-btn" data-color="red" style="background: red;" id="red"></button>
+                <button class="color-btn" data-color="blue" style="background: blue;" id="blue"></button>
+                <button class="color-btn" data-color="green" style="background: green;" id="green"></button>
+                <button class="color-btn" data-color="yellow" style="background: orange;" id="yellow"></button>
+                <button class="color-btn" data-color="pink" style="background: pink;" id="pink"></button>
+                <button class="color-btn" data-color="purple" style="background: purple;" id="purple"></button>
+            </div>
+        </div>
+
+        <!-- Size Chart Button -->
+        <div class="control-group">
+            <h3>Size Guide</h3>
+            <button class="btn" id="sizeChartBtn">📊 View Size Chart</button>
+        </div>
+
+        <!-- Upload Button -->
+        <div class="control-group">
+            <h3>Design</h3>
+            <label for="fileInput2" class="btn">Upload Image</label>
+            <input type="file" id="fileInput2" accept="image/*" style="display: none;">
+        </div>
+    </div>
+
+    <!-- SINGLE BOX: Your Selected Items + Order Button -->
+    <div class="order-summary-box">
+        <h3>📋 Your Selected Items</h3>
+        <div class="order-details">
+            <div class="order-row">
+                <span class="order-label">Garment:</span>
+                <span class="order-value" id="summaryGarment">-</span>
+            </div>
+            <div class="order-row">
+                <span class="order-label">Size:</span>
+                <span class="order-value" id="summarySize">-</span>
+            </div>
+            <div class="order-row">
+                <span class="order-label">Color:</span>
+                <span class="order-value" id="summaryColor">-</span>
+            </div>
+            <div class="order-row">
+                <span class="order-label">Quantity:</span>
+                <div class="quantity-controls">
+                    <button class="qty-btn" id="minusQty">−</button>
+                    <span id="quantityDisplay">1</span>
+                    <button class="qty-btn" id="plusQty">+</button>
+                </div>
+            </div>
+            <div class="order-row total-row">
+                <span class="order-label">Total Price:</span>
+                <span class="order-value" id="summaryTotal">0.00dh</span>
+            </div>
+        </div>
+        
+        <!-- Order Button inside the same box -->
+        <button class="btn order-btn" id="orderNowBtn">✅ Order Now</button>
+    </div>
+
+    <!-- Design Area -->
+    <div class="design-area" style="position: relative; min-height: 500px; border: 2px dashed #ccc; margin: 20px; overflow: hidden;">
+        
+        <!-- Uploaded design appears here -->
+        <img id="designImg" style="position: absolute; display: none; z-index: 100; cursor: move; max-width: 300px;">
+        
+        <!-- Main cloth (fallback) -->
+        <img id="cloth" class="garment-img" src="bag.jpeg" style="display: none;">
+        
+        <!-- BAG front colored images -->
+        <img id="bag-white" class="garment-img" src="bag-front-colors/bag.jpeg" style="display: none;">
+        <img id="bag-black" class="garment-img" src="bag-front-colors/blackimg.png" style="display: none;">
+        <img id="bag-red" class="garment-img" src="bag-front-colors/redimg.png" style="display: none;">
+        <img id="bag-blue" class="garment-img" src="bag-front-colors/bleuimg.png" style="display: none;">
+        <img id="bag-green" class="garment-img" src="bag-front-colors/greenimg.png" style="display: none;">
+        <img id="bag-yellow" class="garment-img" src="bag-front-colors/yellowimg.png" style="display: none;">
+        <img id="bag-pink" class="garment-img" src="bag-front-colors/pinkimg.png" style="display: none;">
+        <img id="bag-purple" class="garment-img" src="bag-front-colors/purpleimg.png" style="display: none;">
+        
+        <!-- BAG BACK COLORED IMAGES -->
+        <img id="bag-white-back" class="garment-img-back" src="bag-back-colors/back white-bag.png" style="display: none;">
+        <img id="bag-black-back" class="garment-img-back" src="bag-back-colors/back black-bag.png" style="display: none;">
+        <img id="bag-red-back" class="garment-img-back" src="bag-back-colors/back red-bag.png" style="display: none;">
+        <img id="bag-blue-back" class="garment-img-back" src="bag-back-colors/back blue-bag.png" style="display: none;">
+        <img id="bag-green-back" class="garment-img-back" src="bag-back-colors/back green-bag.png" style="display: none;">
+        <img id="bag-yellow-back" class="garment-img-back" src="bag-back-colors/back orange-bag.png" style="display: none;">
+        <img id="bag-pink-back" class="garment-img-back" src="bag-back-colors/back pink-bag.png" style="display: none;">
+        <img id="bag-purple-back" class="garment-img-back" src="bag-back-colors/back purple-bag.png" style="display: none;">
+
+        <!-- HOODIE colored images -->
+        <img id="hoodie-white" class="garment-img" src="hoodie-front-colors/hoodie.jpeg" style="display: none;">
+        <img id="hoodie-black" class="garment-img" src="hoodie-front-colors/blackhoodie.png" style="display: none;">
+        <img id="hoodie-red" class="garment-img" src="hoodie-front-colors/redhoodie.png" style="display: none;">
+        <img id="hoodie-blue" class="garment-img" src="hoodie-front-colors/bluehoodie.png" style="display: none;">
+        <img id="hoodie-green" class="garment-img" src="hoodie-front-colors/greenhoodie.png" style="display: none;">
+        <img id="hoodie-yellow" class="garment-img" src="hoodie-front-colors/orangehoodie.png" style="display: none;">
+        <img id="hoodie-pink" class="garment-img" src="hoodie-front-colors/pinkhoodie.png" style="display: none;">
+        <img id="hoodie-purple" class="garment-img" src="hoodie-front-colors/purplehoodie.png" style="display: none;">
+        
+        <!-- HOODIE BACK COLORED IMAGES -->
+        <img id="hoodie-white-back" class="garment-img-back" src="hoodie-back-colors/back white-hoodie.png" style="display: none;">
+        <img id="hoodie-black-back" class="garment-img-back" src="hoodie-back-colors/back black-hoodie.png" style="display: none;">
+        <img id="hoodie-red-back" class="garment-img-back" src="hoodie-back-colors/back red-hoodie.png" style="display: none;">
+        <img id="hoodie-blue-back" class="garment-img-back" src="hoodie-back-colors/back blue-hoodie.png" style="display: none;">
+        <img id="hoodie-green-back" class="garment-img-back" src="hoodie-back-colors/back green-hoodie.png" style="display: none;">
+        <img id="hoodie-yellow-back" class="garment-img-back" src="hoodie-back-colors/back orange-hoodie.png" style="display: none;">
+        <img id="hoodie-pink-back" class="garment-img-back" src="hoodie-back-colors/back pink-hoodie.png" style="display: none;">
+        <img id="hoodie-purple-back" class="garment-img-back" src="hoodie-back-colors/back purple-hoodie.png" style="display: none;">
+
+        <!-- CAP colored images -->
+        <img id="cap-white" class="garment-img" src="cap-front-colors/cap.jpeg" style="display: none;">
+        <img id="cap-black" class="garment-img" src="cap-front-colors/blackcap.png" style="display: none;">
+        <img id="cap-red" class="garment-img" src="cap-front-colors/redcap.png" style="display: none;">
+        <img id="cap-blue" class="garment-img" src="cap-front-colors/bleucap.png" style="display: none;">
+        <img id="cap-green" class="garment-img" src="cap-front-colors/greencap.png" style="display: none;">
+        <img id="cap-yellow" class="garment-img" src="cap-front-colors/orangecap.png" style="display: none;">
+        <img id="cap-pink" class="garment-img" src="cap-front-colors/pinkcap.png" style="display: none;">
+        <img id="cap-purple" class="garment-img" src="cap-front-colors/purplecap.png" style="display: none;">
+        
+        <!-- CAP BACK COLORED IMAGES -->
+        <img id="cap-white-back" class="garment-img" src="cap-back-colors/back white-cap.png" style="display: none;">
+        <img id="cap-black-back" class="garment-img" src="cap-back-colors/back black-cap.png" style="display: none;">
+        <img id="cap-red-back" class="garment-img" src="cap-back-colors/back red-cap.jpeg" style="display: none;">
+        <img id="cap-blue-back" class="garment-img" src="cap-back-colors/back blue-cap.png" style="display: none;">
+        <img id="cap-green-back" class="garment-img" src="cap-back-colors/back green-cap.png" style="display: none;">
+        <img id="cap-yellow-back" class="garment-img" src="cap-back-colors/back orange-cap.png-cap.png" style="display: none;">
+        <img id="cap-pink-back" class="garment-img" src="cap-back-colors/back pink-cap.png" style="display: none;">
+        <img id="cap-purple-back" class="garment-img" src="cap-back-colors/back purple-cap.jpeg" style="display: none;">
+
+        <!-- TSHIRT colored images -->
+        <img id="tshirt-white" class="garment-img" src="tshirt-front-colors/t-shirt.png" style="display: none;">
+        <img id="tshirt-black" class="garment-img" src="tshirt-front-colors/blackt-shirt.png" style="display: none;">
+        <img id="tshirt-red" class="garment-img" src="tshirt-front-colors/redt-shirt.png" style="display: none;">
+        <img id="tshirt-blue" class="garment-img" src="tshirt-front-colors/blue t-shirt.png" style="display: none;">
+        <img id="tshirt-green" class="garment-img" src="tshirt-front-colors/greent-shirt.png" style="display: none;">
+        <img id="tshirt-yellow" class="garment-img" src="tshirt-front-colors/oranget-shirt.png" style="display: none;">
+        <img id="tshirt-pink" class="garment-img" src="tshirt-front-colors/pinkt-shirt.png" style="display: none;">
+        <img id="tshirt-purple" class="garment-img" src="tshirt-front-colors/purplet-shirt.png" style="display: none;">
+
+        <!-- TSHIRT BACK COLORED IMAGES -->
+        <img id="tshirt-white-back" class="garment-img" src="tshirt-back-colors/back white-tshirt.png" style="display: none;">
+        <img id="tshirt-black-back" class="garment-img" src="tshirt-back-colors/back black-tshirt.png" style="display: none;">
+        <img id="tshirt-red-back" class="garment-img" src="tshirt-back-colors/back red-tshirt.png" style="display: none;">
+        <img id="tshirt-blue-back" class="garment-img" src="tshirt-back-colors/back blue-tshirt.png" style="display: none;">
+        <img id="tshirt-green-back" class="garment-img" src="tshirt-back-colors/back green-tshirt.png" style="display: none;">
+        <img id="tshirt-yellow-back" class="garment-img" src="tshirt-back-colors/back orange-tshirt.png" style="display: none;">
+        <img id="tshirt-pink-back" class="garment-img" src="tshirt-back-colors/back pink-tshirt.png" style="display: none;">
+        <img id="tshirt-purple-back" class="garment-img" src="tshirt-back-colors/back purple-tshirt.png" style="display: none;">
+
+        <!-- PANTS colored images -->
+        <img id="pants-white" class="garment-img" src="pants-front-colors/pants.jpeg" style="display: none;">
+        <img id="pants-black" class="garment-img" src="pants-front-colors/blackpants.png" style="display: none;">
+        <img id="pants-red" class="garment-img" src="pants-front-colors/redpants.png" style="display: none;">
+        <img id="pants-blue" class="garment-img" src="pants-front-colors/bluepants.png" style="display: none;">
+        <img id="pants-green" class="garment-img" src="pants-front-colors/greenpants.png" style="display: none;">
+        <img id="pants-yellow" class="garment-img" src="pants-front-colors/orangepants.png" style="display: none;">
+        <img id="pants-pink" class="garment-img" src="pants-front-colors/pinkpants.png" style="display: none;">
+        <img id="pants-purple" class="garment-img" src="pants-front-colors/purplepants.png" style="display: none;">
+        
+        <!-- PANTS BACK COLORED IMAGES -->
+        <img id="pants-white-back" class="garment-img" src="pants-back-colors/back white-pants.png" style="display: none;">
+        <img id="pants-black-back" class="garment-img" src="pants-back-colors/back black-pants.png" style="display: none;">
+        <img id="pants-red-back" class="garment-img" src="pants-back-colors/back red-pants.png" style="display: none;">
+        <img id="pants-blue-back" class="garment-img" src="pants-back-colors/back blue-pants.png" style="display: none;">
+        <img id="pants-green-back" class="garment-img" src="pants-back-colors/back green-pants.png" style="display: none;">
+        <img id="pants-yellow-back" class="garment-img" src="pants-back-colors/back orange-pants.png" style="display: none;">
+        <img id="pants-pink-back" class="garment-img" src="pants-back-colors/back pink-pants.png" style="display: none;">
+        <img id="pants-purple-back" class="garment-img" src="pants-back-colors/back purple-pants.png" style="display: none;">
+
+        <!-- SWEATER colored images -->
+        <img id="sweater-white" class="garment-img" src="sweater-front-colors/sweater.jpeg" style="display: none;">
+        <img id="sweater-black" class="garment-img" src="sweater-front-colors/blacksweater.png" style="display: none;">
+        <img id="sweater-red" class="garment-img" src="sweater-front-colors/redsweater.png" style="display: none;">
+        <img id="sweater-blue" class="garment-img" src="sweater-front-colors/bluesweater.png" style="display: none;">
+        <img id="sweater-green" class="garment-img" src="sweater-front-colors/greensweater.png" style="display: none;">
+        <img id="sweater-yellow" class="garment-img" src="sweater-front-colors/orangesweater.png" style="display: none;">
+        <img id="sweater-pink" class="garment-img" src="sweater-front-colors/pinksweater.png" style="display: none;">
+        <img id="sweater-purple" class="garment-img" src="sweater-front-colors/purplesweater.png" style="display: none;"> 
+        
+        <!-- SWEATER BACK COLORED IMAGES -->
+        <img id="sweater-white-back" class="garment-img" src="sweater-back-colors/back white-sweater.png" style="display: none;">
+        <img id="sweater-black-back" class="garment-img" src="sweater-back-colors/back black-sweater.png" style="display: none;">
+        <img id="sweater-red-back" class="garment-img" src="sweater-back-colors/back red-sweater.png" style="display: none;">
+        <img id="sweater-blue-back" class="garment-img" src="sweater-back-colors/back blue-sweater.png" style="display: none;">
+        <img id="sweater-green-back" class="garment-img" src="sweater-back-colors/back green-sweater.png" style="display: none;">
+        <img id="sweater-yellow-back" class="garment-img" src="sweater-back-colors/back orange-sweater.png" style="display: none;">
+        <img id="sweater-pink-back" class="garment-img" src="sweater-back-colors/back pink-sweater.png" style="display: none;">
+        <img id="sweater-purple-back" class="garment-img" src="sweater-back-colors/back purple-sweater.png" style="display: none;">
+    </div>
+</div>
+
+<div class="page" id="explore page">
+    <div class="container2">
+    <h2>Explore Designs</h2>
+    <div class="cards2">
+        <div class="card2 img"><img src="explore/explore outfit 3.png"></div>
+        <div class="card2 img"><img src="explore/explore outfits 2.png"></div>
+        <div class="card2 img"><img src="explore/explore outfit 1.png"></div>
+        <div class="card2 img"><img src="explore/explore outfits 4.png"></div>
+        <div class="card2 img"><img src="explore/explore bag.jpeg"></div>
+        <div class="card2 img"><img src="explore/explore cap.jpeg"></div>
+        <div class="card2 img"><img src="explore/explore hoodie.jpeg"></div>
+        <div class="card2 img"><img src="explore/explore outfit 1.png"></div>
+        <div class="card2 img"><img src="explore/explore shirt.jpeg"></div>
+        <div class="card2 img"><img src="explore/explore summer2.png"></div>
+        <div class="card2 img"><img src="explore/explore summer.png"></div>
+        <div class="card2 img"><img src="explore/explore tshirt.png"></div>
+    </div>
+    </div>
+</div>
+
+</body>
+</html>
